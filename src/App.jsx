@@ -3,30 +3,22 @@ import React, { useState, useEffect } from "react";
 const WHATSAPP_NUMBER = "2349071395377";
 
 export default function App() {
-
   const [currentPage, setCurrentPage] = useState("home"); 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  
   const [searchQuery, setSearchQuery] = useState("");
-
-
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [customerAddress, setCustomerAddress] = useState("");
 
-  
   const [order, setOrder] = useState(() => {
     const savedOrder = localStorage.getItem("order");
     return savedOrder ? JSON.parse(savedOrder) : [];
   });
 
- 
   useEffect(() => {
     localStorage.setItem("order", JSON.stringify(order));
   }, [order]);
 
-  
   const handleAddToOrder = (name, price) => {
     setOrder((prevOrder) => {
       const existing = prevOrder.find((item) => item.name.toLowerCase() === name.toLowerCase());
@@ -41,45 +33,41 @@ export default function App() {
     alert(`${name} added to order!`);
   };
 
-  
   const totalAmount = order.reduce((sum, item) => sum + item.price * item.qty, 0);
 
-  
   const menuItems = [
-    { name: "Amala", desc: "Party taste delicious meal", price: 500, img: "assets/amala.jpeg" },
-    { name: "Semo", desc: "Finely prepared semo meal", price: 500, img: "assets/semo.jpeg" },
-    { name: "fried rice", desc: "Finely prepared fried rice", price: 500, img: "assets/fried.jpeg" },
-    { name: "Ancheke", desc: "Finely prepared fried rice", price: 500, img: "assets/ancheke.jpeg" },
-    { name: "eba", desc: "Finely prepared fried rice", price: 500, img: "assets/eba.jpeg" },
-    { name: "Spaghetti", desc: "Finely prepared fried rice", price: 500, img: "assets/spaghetti .jpeg" },
-    { name: "small chops", desc: "Finely prepared fried rice", price: 500, img: "assets/small chops.jpeg" },
-    { name: "Chin Chin", desc: "Finely prepared fried rice", price: 500, img: "assets/chinchin.jpeg" },
-    { name: "Shawarma", desc: "Finely prepared fried rice", price: 500, img: "assets/shawarma.jpeg" },
-    { name: "Jollof rice", desc: "Finely prepared fried rice", price: 500, img: "assets/jollof.jpeg" },
-    { name: "Popcorn", desc: "Finely prepared fried rice", price: 500, img: "assets/popcorn.jpeg" },
-    { name: "Tuwo", desc: "Finely prepared fried rice", price: 500, img: "assets/tuwo.jpeg" },
-    { name: "Pie", desc: "Finely prepared fried rice", price: 500, img: "assets/pie.jpeg" },
-    { name: "Softdrinks ", desc: "Finely prepared fried rice", price: 500, img: "assets/softdrinks.jpeg" },
-    { name: "Zobo", desc: "Finely prepared fried rice", price: 500, img: "assets/zobo.jpeg" },
-    { name: "Tigernut", desc: "Finely prepared fried rice", price: 500, img: "assets/tigernut.jpeg" },
-    { name: "Zomkom", desc: "Finely prepared fried rice", price: 500, img: "assets/zoomkoom.jpeg" },
-    { name: "Beans Stew", desc: "Finely prepared fried rice", price: 500, img: "assets/beans.jpeg" },
-    { name: "Beans Porridge", desc: "Finely prepared fried rice", price: 500, img: "assets/beanspo.jpeg" },
-    { name: "Couscous", desc: "Finely prepared fried rice", price: 500, img: "assets/couscous.jpeg" },
-    { name: "Fried Yam", desc: "Finely prepared fried rice", price: 500, img: "assets/fried yam.jpeg" },
-    { name: "Fruitb juice", desc: "Finely prepared fried rice", price: 500, img: "assets/fruitjuice.jpeg" },
-    { name: "Yamacu", desc: "Finely prepared fried rice", price: 500, img: "assets/ginger.jpeg" },
-    { name: "White rice", desc: "Finely prepared fried rice", price: 500, img: "assets/whiterice.jpeg" },
-    { name: "Yam with egg sauce", desc: "Finely prepared fried rice", price: 500, img: "assets/yam.jpeg" },
-    { name: "Yam porridge", desc: "Finely prepared fried rice", price: 500, img: "assets/yamporridge.jpeg" }
+    { name: "Amala", desc: "Party taste delicious meal", price: 2500, img: "/amala.jpeg" },
+    { name: "Semo", desc: "Finely prepared semo meal", price: 2500, img: "/semo.jpeg" },
+    { name: "fried rice", desc: "Finely prepared fried rice", price: 3500, img: "/fried.jpeg" },
+    { name: "Ancheke", desc: "Finely prepared fried rice", price: 3500, img: "/ancheke.jpeg" },
+    { name: "eba", desc: "Finely prepared fried rice", price: 1500, img: "/eba.jpeg" },
+    { name: "Spaghetti", desc: "Finely prepared fried rice", price: 2500, img: "/spaghetti.jpeg" },
+    { name: "small chops", desc: "Finely prepared fried rice", price: 3500, img: "/small chops.jpeg" },
+    { name: "Chin Chin", desc: "Finely prepared fried rice", price: 1500, img: "/chinchin.jpeg" },
+    { name: "Shawarma", desc: "Finely prepared fried rice", price: 3500, img: "/shawarma.jpeg" },
+    { name: "Jollof rice", desc: "Finely prepared fried rice", price: 3500, img: "/jollof.jpeg" },
+    { name: "Popcorn", desc: "Finely prepared fried rice", price: 1500, img: "/popcorn.jpeg" },
+    { name: "Tuwo", desc: "Finely prepared fried rice", price: 1500, img: "/tuwo.jpeg" },
+    { name: "Pie", desc: "Finely prepared fried rice", price: 500, img: "/pie.jpeg" },
+    { name: "Softdrinks ", desc: "Finely prepared fried rice", price: 1500, img: "/softdrinks.jpeg" },
+    { name: "Zobo", desc: "Finely prepared fried rice", price: 1500, img: "/zobo.jpeg" },
+    { name: "Tigernut", desc: "Finely prepared fried rice", price: 1500, img: "/tigernut.jpeg" },
+    { name: "Zomkom", desc: "Finely prepared fried rice", price: 1500, img: "/zoomkoom.jpeg" },
+    { name: "Beans Stew", desc: "Finely prepared fried rice", price: 2500, img: "/beans.jpeg" },
+    { name: "Beans Porridge", desc: "Finely prepared fried rice", price: 2500, img: "/beanspo.jpeg" },
+    { name: "Couscous", desc: "Finely prepared fried rice", price: 2500, img: "/couscous.jpeg" },
+    { name: "Fried Yam", desc: "Finely prepared fried rice", price: 2500, img: "/fried yam.jpeg" },
+    { name: "Fruitb juice", desc: "Finely prepared fried rice", price: 1500, img: "/fruitjuice.jpeg" },
+    { name: "Yamacu", desc: "Finely prepared fried rice", price: 1500, img: "/ginger.jpeg" },
+    { name: "White rice", desc: "Finely prepared fried rice", price: 2500, img: "/whiterice.jpeg" },
+    { name: "Yam with egg sauce", desc: "Finely prepared fried rice", price: 3500, img: "/yam.jpeg" },
+    { name: "Yam porridge", desc: "Finely prepared fried rice", price: 2500, img: "/yamporridgeImg.jpeg" }
   ];
 
-  
   const filteredMenuItems = menuItems.filter((item) =>
     item.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  
   const handlePlaceOrder = (e) => {
     e.preventDefault();
 
@@ -88,13 +76,11 @@ export default function App() {
       return;
     }
 
-    
     let itemBreakdown = "";
     order.forEach((item, index) => {
       itemBreakdown += `${index + 1}. *${item.name}* (Qty: ${item.qty}) -> ₦${(item.price * item.qty).toLocaleString()}\n`;
     });
 
-    
     const message = encodeURIComponent(
       `--- *NEW MILLYFOODS ORDER* ---\n\n` +
       `👤 *Customer Details:*\n` +
@@ -107,9 +93,7 @@ export default function App() {
       `Thank you! Please confirm my order.`
     );
 
-  
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
-
 
     setOrder([]);
     setCustomerName("");
@@ -119,8 +103,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#f8f9fa] text-[#1d3557] font-sans antialiased flex flex-col justify-between overflow-x-hidden selection:bg-[#e63946] selection:text-white">
-      
-      
       <nav className="bg-white px-5 md:px-10 py-4 flex justify-between items-center sticky top-0 z-50 shadow-md transition-all duration-300">
         <h2 
           className="text-2xl md:text-3xl font-black text-[#e63946] cursor-pointer tracking-tight hover:scale-105 transition-transform duration-300" 
@@ -129,7 +111,6 @@ export default function App() {
           MILLYFOODS
         </h2>
 
-    
         <div className="hidden md:flex space-x-[35px]">
           {["home", "menu", "order"].map((page) => (
             <button 
@@ -144,7 +125,6 @@ export default function App() {
           ))}
         </div>
 
-        
         <button 
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="md:hidden flex flex-col justify-between w-6 h-4 z-50 relative focus:outline-none"
@@ -155,7 +135,6 @@ export default function App() {
           <span className={`h-[2px] bg-[#1d3557] rounded-full transition-all duration-300 w-full ${isMobileMenuOpen ? "transform -rotate-45 translate-y-[-7px]" : ""}`}></span>
         </button>
 
-      
         <div className={`fixed top-0 right-0 h-screen w-[260px] bg-white shadow-2xl z-40 p-8 pt-24 flex flex-col space-y-6 transform transition-transform duration-500 cubic-bezier(0.4, 0, 0.2, 1) md:hidden ${
           isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
         }`}>
@@ -173,13 +152,9 @@ export default function App() {
         </div>
       </nav>
 
-      
       <main className="flex-grow">
-        
-      
         {currentPage === "home" && (
           <div className="animate-fade-in duration-500">
-          
             <section className="py-12 md:py-[80px] px-5 md:px-10 flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto gap-10">
               <div className="flex-1 space-y-6 text-center md:text-left order-2 md:order-1">
                 <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-[#1d3557] leading-tight animate-slide-up">
@@ -197,14 +172,13 @@ export default function App() {
               </div>
               <div className="flex-1 w-full max-w-[480px] order-1 md:order-2 px-4 sm:px-0">
                 <img 
-                  src="assets/head.jpeg" 
+                  src="/head.jpeg" 
                   alt="Hero food view" 
                   className="w-full rounded-3xl object-cover shadow-2xl hover:scale-[1.02] transition-transform duration-500 animate-float"
                 />
               </div>
             </section>
 
-        
             <section className="bg-white py-[60px] px-5 md:px-10 shadow-inner">
               <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8">
                 <div className="bg-[#f8f9fa] p-8 rounded-2xl text-center shadow-sm hover:shadow-md transition-shadow duration-300 transform hover:-translate-y-1 transition-transform">
@@ -225,7 +199,6 @@ export default function App() {
               </div>
             </section>
 
-          
             <section className="py-[60px] px-5 md:px-10 max-w-7xl mx-auto">
               <h2 className="text-2xl md:text-3xl font-black mb-8 text-center md:text-left tracking-tight relative inline-block">
                 Popular Meals
@@ -233,14 +206,14 @@ export default function App() {
               </h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 mt-4">
                 {[
-                  { name: "Jollof Rice", price: "₦2,500", img: "assets/jollof.jpeg" },
-                  { name: "Amala", price: "₦2,500", img: "assets/amala.jpeg" },
-                  { name: "Eba with egusi soup", price: "₦2,500", img: "assets/eba.jpeg" },
-                  { name: "Ancheke", price: "₦2,500", img: "assets/ancheke.jpeg" },
-                  { name: "Spaghetti", price: "₦2,500", img: "assets/spaghetti .jpeg" },
-                  { name: "Fried Rice", price: "₦2,500", img: "assets/fried.jpeg" },
-                  { name: "Semo", price: "₦2,800", img: "assets/semo.jpeg" },
-                  { name: "Tuwo with groundnut soup", price: "₦3,000", img: "assets/tuwo.jpeg" },
+                  { name: "Jollof Rice", price: "₦3,500", img: "/jollof.jpeg" },
+                  { name: "Amala", price: "₦2,500", img: "/amala.jpeg" },
+                  { name: "Eba with egusi soup", price: "₦2,500", img: "/eba.jpeg" },
+                  { name: "Ancheke", price: "₦3,500", img: "/ancheke.jpeg" },
+                  { name: "Spaghetti", price: "₦2,500", img: "/spaghetti.jpeg" },
+                  { name: "Fried Rice", price: "₦3,500", img: "/fried.jpeg" },
+                  { name: "Semo", price: "₦2,500", img: "/semo.jpeg" },
+                  { name: "Tuwo with groundnut soup", price: "₦2,500", img: "/tuwo.jpeg" },
                 ].map((item, idx) => (
                   <div key={idx} className="bg-white p-3 md:p-4 rounded-2xl shadow-sm hover:shadow-xl flex flex-col items-center text-center transition-all duration-300 transform hover:-translate-y-2 group">
                     <div className="w-full h-32 sm:h-40 overflow-hidden rounded-xl mb-3">
@@ -253,7 +226,6 @@ export default function App() {
               </div>
             </section>
 
-        
             <section className="py-[60px] px-5 md:px-10 max-w-7xl mx-auto border-t border-gray-100">
               <h2 className="text-2xl md:text-3xl font-black mb-8 text-center md:text-left tracking-tight relative inline-block">
                 Snacks and Chops
@@ -261,10 +233,10 @@ export default function App() {
               </h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 mt-4">
                 {[
-                  { name: "Chin Chin", price: "₦2,500", img: "assets/chinchin.jpeg" },
-                  { name: "Mince Pie", price: "₦2,500", img: "assets/pie.jpeg" },
-                  { name: "Small Chops", price: "₦2,800", img: "assets/small chops.jpeg" },
-                  { name: "Popcorn", price: "₦3,000", img: "assets/popcorn.jpeg" },
+                  { name: "Chin Chin", price: "₦500", img: "/chinchin.jpeg" },
+                  { name: "Mince Pie", price: "₦1500", img: "/pie.jpeg" },
+                  { name: "Small Chops", price: "₦3,000", img: "/small chops.jpeg" },
+                  { name: "Popcorn", price: "₦1,500", img: "/popcorn.jpeg" },
                 ].map((item, idx) => (
                   <div key={idx} className="bg-white p-3 md:p-4 rounded-2xl shadow-sm hover:shadow-xl flex flex-col items-center text-center transition-all duration-300 transform hover:-translate-y-2 group">
                     <div className="w-full h-32 sm:h-40 overflow-hidden rounded-xl mb-3">
@@ -277,7 +249,6 @@ export default function App() {
               </div>
             </section>
 
-          
             <section className="py-[60px] px-5 md:px-10 max-w-7xl mx-auto border-t border-gray-100">
               <h2 className="text-2xl md:text-3xl font-black mb-8 text-center md:text-left tracking-tight relative inline-block">
                 Drinks
@@ -285,10 +256,10 @@ export default function App() {
               </h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 mt-4">
                 {[
-                  { name: "Tiger nut", price: "₦2,500", img: "assets/tigernut.jpeg" },
-                  { name: "Zomkom", price: "₦2,500", img: "assets/zoomkoom.jpeg" },
-                  { name: "Zobo", price: "₦2,800", img: "assets/zobo.jpeg" },
-                  { name: "Soft drinks", price: "₦3,000", img: "assets/softdrinks.jpeg" },
+                  { name: "Tiger nut", price: "₦2,500", img: "/tigernut.jpeg" },
+                  { name: "Zomkom", price: "₦2,500", img: "/zoomkoom.jpeg" },
+                  { name: "Zobo", price: "₦2,800", img: "/zobo.jpeg" },
+                  { name: "Soft drinks", price: "₦3,000", img: "/softdrinks.jpeg" },
                 ].map((item, idx) => (
                   <div key={idx} className="bg-white p-3 md:p-4 rounded-2xl shadow-sm hover:shadow-xl flex flex-col items-center text-center transition-all duration-300 transform hover:-translate-y-2 group">
                     <div className="w-full h-32 sm:h-40 overflow-hidden rounded-xl mb-3">
@@ -301,7 +272,6 @@ export default function App() {
               </div>
             </section>
 
-          
             <section className="bg-white py-[60px] px-5 text-center shadow-inner">
               <div className="max-w-xl mx-auto space-y-4">
                 <h2 className="text-2xl md:text-3xl font-black text-[#1d3557]">Hungry already?</h2>
@@ -317,10 +287,8 @@ export default function App() {
           </div>
         )}
 
-        
         {currentPage === "menu" && (
           <div className="py-8 px-4 md:px-10 max-w-4xl mx-auto animate-fade-in duration-300">
-
             <div className="mb-8 max-w-md mx-auto relative">
               <input
                 type="text"
@@ -331,7 +299,6 @@ export default function App() {
               />
             </div>
 
-          
             <div className="space-y-4">
               {filteredMenuItems.length === 0 ? (
                 <p className="text-center text-gray-400 py-12">No menu match found for "{searchQuery}"</p>
@@ -366,15 +333,14 @@ export default function App() {
             </div>
           </div>
         )}
+
         {currentPage === "order" && (
           <div className="max-w-[700px] mx-auto px-4 md:px-5 py-8 animate-fade-in duration-300">
-          
             <div className="text-center mb-8">
               <h1 className="text-3xl md:text-4xl font-black text-[#1d3557]">Your Order</h1>
               <p className="text-[#6c757d] text-sm mt-1">Review your selected meals and complete dispatch request</p>
             </div>
 
-          
             {order.length === 0 && (
               <div className="text-center py-12 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-4">
                 <p className="text-[#6c757d] font-medium text-lg">
@@ -389,7 +355,6 @@ export default function App() {
               </div>
             )}
 
-        
             {order.length > 0 && (
               <div className="flex flex-col gap-3 mb-6">
                 {order.map((item, index) => (
@@ -405,7 +370,6 @@ export default function App() {
                       <span className="font-black text-base text-[#1d3557]">
                         ₦{(item.price * item.qty).toLocaleString()}
                       </span>
-                  
                       <button 
                         onClick={() => setOrder(order.filter((_, i) => i !== index))}
                         className="text-gray-300 hover:text-red-500 font-bold transition-colors text-sm px-1"
@@ -419,7 +383,6 @@ export default function App() {
               </div>
             )}
 
-          
             {order.length > 0 && (
               <div className="bg-white p-5 rounded-2xl mb-6 shadow-sm border border-gray-50">
                 <h3 className="font-bold text-base text-gray-400 uppercase tracking-wider mb-2">Order Summary</h3>
@@ -430,7 +393,6 @@ export default function App() {
               </div>
             )}
 
-          
             {order.length > 0 && (
               <form className="bg-white p-5 md:p-6 rounded-2xl shadow-md border border-gray-50 space-y-4" onSubmit={handlePlaceOrder}>
                 <h3 className="font-bold text-lg text-[#1d3557] border-b border-gray-100 pb-2">Delivery & Customer Details</h3>
@@ -481,14 +443,11 @@ export default function App() {
             )}
           </div>
         )}
-
       </main>
 
-    
       <footer className="bg-white border-t border-gray-100 py-6 text-center text-[#6c757d] text-xs md:text-sm mt-12">
-        <p>© 2026 millyfoods. All rights reserved.</p>
+        <p>©️ 2026 millyfoods. All rights reserved.</p>
       </footer>
-
     </div>
   );
 }
